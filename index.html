@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>numnum</title>
+<meta name="description" content="numnum: games, 3D work and a dev diary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="media/favicon.svg?v=36" type="image/svg+xml">
+<link rel="icon" href="media/favicon-32.png?v=36" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="media/favicon-180.png?v=36">
+<link rel="stylesheet" href="css/style.css?v=36">
+</head>
+<body>
+
+
+<header class="site"><div class="wrap">
+  <div class="logo mono"><a class="nf" href="https://numforge.games" target="_blank" rel="noopener" title="NumForge" aria-label="NumForge" data-logo></a><a class="me" href="#"><b>~/</b>numnum<span class="cursor" aria-hidden="true"></span></a></div>
+  <nav><a href="#">home</a><a href="#about">about</a><a href="#projects">projects</a><a href="#three-d">3d</a><a href="#attributes">attributes</a><a href="#education">education</a><a href="#diary">diary</a><a href="#sources">sources</a><a href="#beliefs">beliefs</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>I build games and <span>write about it.</span></h1>
+    <p>Game developer working in <span class="kw">Unreal Engine</span>. This is where I keep my projects and a <span class="kw b">diary</span> of what I'm building and figuring out.</p>
+    <a class="cta" href="#projects">view projects</a><a class="cta" href="#diary">read the diary</a>
+  </div>
+  <div class="term" aria-label="Terminal illustration">
+    <div class="bar"><span>~/home</span><span>bash</span></div>
+<pre><span class="c">$</span> whoami
+<span class="d">game developer · unreal engine</span>
+
+<span class="c">$</span> ls ~/projects
+<span class="s">unnamed_1/</span>   <span class="s">unnamed_2/</span>
+
+<span class="c">$</span> cat now.txt
+<span class="k">building games in Unreal,</span>
+<span class="k">details hidden for now</span>
+
+<span class="c">$</span> <span class="cursor"></span></pre>
+  </div>
+</div></div>
+
+<main>
+  <section id="about" class="wrap">
+    <h2>about</h2>
+    <p class="sub">Who's behind the projects.</p>
+    <div class="about" id="aboutme"></div>
+  </section>
+
+  <div class="band" id="band"><section id="projects" class="wrap">
+    <h2>projects</h2>
+    <p class="sub">Games I'm working on, kept on a stack: the newest project gets pushed on top. Their names and details are hidden for now.</p>
+    <div class="vault-slot" id="vault-proj"></div>
+    <div class="grid" id="grid"></div>
+  </section></div>
+
+  <section id="three-d" class="wrap">
+    <h2>3d</h2>
+    <p class="sub">3D work outside the games. Hidden for now.</p>
+    <div class="vault-slot" id="vault-3d"></div>
+    <div class="filters" id="filters" role="tablist"></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="attributes" class="wrap">
+    <h2>attributes</h2>
+    <p class="sub">My character sheet: what I've levelled up so far.</p>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <section id="education" class="wrap">
+    <h2>education</h2>
+    <p class="sub">What I'm studying right now.</p>
+    <div class="edu" id="edu"></div>
+  </section>
+
+  <section id="diary" class="wrap">
+    <h2>diary</h2>
+    <p class="sub">Notes from the build, stored as a linked list. Each new entry becomes the head and points to the one before it.</p>
+    <div class="list">
+      <div class="ptr"><b>head</b><span id="size"></span></div>
+      <div id="entries"></div>
+    </div>
+  </section>
+
+  <div class="band"><section id="sources" class="wrap">
+    <h2>sources</h2>
+    <p class="sub">The tools, teachers and inspirations this work is built on.</p>
+    <pre class="src" id="src"></pre>
+  </section></div>
+
+  <section id="beliefs" class="wrap">
+    <h2>beliefs</h2>
+    <p class="sub">The rules I try to build by. Declared <code>final</code>, revised anyway.</p>
+    <div class="axioms" id="axioms"></div>
+      </section>
+</main>
+
+<footer><div class="wrap"><nav class="links" id="links" aria-label="elsewhere"></nav><div>© 2026 numnum · built using Claude, hosted on GitHub Pages</div></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrambleTextPlugin.min.js"></script>
+<script src="content.js?v=36"></script>
+<script src="vault/data.js?v=36"></script>
+<script src="js/vault.js?v=36"></script>
+<script src="js/icons.js?v=36"></script>
+<script src="js/logo.js?v=36"></script>
+<script src="js/main.js?v=36"></script>
+<script src="js/fx.js?v=36"></script>
+<script type="module" src="js/space.js?v=36"></script>
+</body>
+</html>
