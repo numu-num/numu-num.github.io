@@ -1,6 +1,6 @@
 // renders the content from content.js and runs the page's interactions
 {
-// projects without a gameplay clip yet show a still picture (also used in the big view)
+// projects without a clip yet show a still picture (also used in the big view)
 const still0='media/coming-soon.svg';
 // projects and 3d only draw their full cards once the vault is unlocked (see js/vault.js);
 // until then renderLocked() shows unnamed placeholders (and a password box when there is locked content)
@@ -10,8 +10,8 @@ const projects=SITE.projects;
 const poster=v=>v.replace(/\.mp4$/,'-poster.jpg');
 const grid=document.getElementById('grid'),band=document.getElementById('band');
 const frame=(i,html)=>`<div class="frame"><div class="slot"><span>[${i}]</span>${i===projects.length-1?'<b>top</b>':''}${i===0?'<b class="bot">bottom</b>':''}</div>${html}</div>`;
-grid.innerHTML=VAULT.swap(projects.map((p,i)=>[p,i]).reverse().map(([{id:k,title,description:d,info:tags,video:v,tab,kind},i])=>{const t=title??'<span class="tbd">name = null</span><span class="cursor" aria-hidden="true"></span>';return frame(i,`<article class="card" tabindex="0" data-k="${k}"><div class="tabbar"><span class="tab"><i class="ico"></i>${tab}<b>&times;</b></span><span class="tbar-r">&#8942;</span></div><div class="toolbar" role="tablist"><button type="button" data-t="play" title="play the gameplay clip">&#9654; Play</button><button type="button" data-t="details" aria-pressed="true">Details</button><button type="button" data-t="content" aria-pressed="false">Content</button></div><div class="thumb" role="button" aria-label="view ${tab}">${v?`<img class="blur" src="${poster(v)}" alt="" loading="lazy">`:`<img src="${still0}" alt="${k}: coming soon" loading="lazy">`}<span class="lbl">[ view ]</span><em>${kind}</em></div><div class="namebar"><i class="ico"></i><h3>${t}</h3></div><div class="pane" data-pane="details"><div class="cat">Description</div><p>${d}</p><div class="cat">Info</div><div class="props">${tags.map(([a,b])=>`<span>${a}</span><span><i>${b}</i></span>`).join('')}</div></div><div class="pane" data-pane="content" hidden></div></article>`)}).join(''));
-// clicking a preview opens the project in the same dimmed viewer as the 3d tab: gameplay clip on top, details below
+grid.innerHTML=VAULT.swap(projects.map((p,i)=>[p,i]).reverse().map(([{id:k,title,description:d,info:tags,video:v,tab,kind},i])=>{const t=title??'<span class="tbd">name = null</span><span class="cursor" aria-hidden="true"></span>';return frame(i,`<article class="card" tabindex="0" data-k="${k}"><div class="tabbar"><span class="tab"><i class="ico"></i>${tab}<b>&times;</b></span><span class="tbar-r">&#8942;</span></div><div class="toolbar" role="tablist"><button type="button" data-t="play" title="play the clip">&#9654; Play</button><button type="button" data-t="details" aria-pressed="true">Details</button><button type="button" data-t="content" aria-pressed="false">Content</button></div><div class="thumb" role="button" aria-label="view ${tab}">${v?`<img class="blur" src="${poster(v)}" alt="" loading="lazy">`:`<img src="${still0}" alt="${k}: coming soon" loading="lazy">`}<span class="lbl">[ view ]</span><em>${kind}</em></div><div class="namebar"><i class="ico"></i><h3>${t}</h3></div><div class="pane" data-pane="details"><div class="cat">Description</div><p>${d}</p><div class="cat">Info</div><div class="props">${tags.map(([a,b])=>`<span>${a}</span><span><i>${b}</i></span>`).join('')}</div></div><div class="pane" data-pane="content" hidden></div></article>`)}).join(''));
+// clicking a preview opens the project in the same dimmed viewer as the 3d tab: clip on top, details below
 const viewProject=c=>{const k=c.dataset.k,p=projects.find(x=>x.id===k),th=c.querySelector('.thumb');
   const d=c.cloneNode(true);d.className='card info';d.removeAttribute('tabindex');d.querySelectorAll('.thumb,.toolbar,.tabbar,[data-pane=content]').forEach(x=>x.remove());d.querySelector('[data-pane=details]').hidden=false;
   openViewer({title:p.tab,code:'stack['+projects.indexOf(p)+']',wide:true,from:th,kind:'proj',
@@ -23,11 +23,14 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.toolbar button');if
   c.querySelectorAll('.toolbar button[data-t]:not([data-t=play])').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const show=c.querySelector(`[data-pane=${b.dataset.t}]`),hide=c.querySelector(`[data-pane]:not([data-pane=${b.dataset.t}])`);
   if(b.dataset.t==='content'&&!show.innerHTML){const own=SITE.threeD.map((p,i)=>[p,i]).filter(([p])=>p.project===k),p=projects.find(x=>x.id===k);
-    show.innerHTML=VAULT.swap(`<div class="cat">Content Browser <small>/Game/${p.tab}/</small></div><div class="assets">${p.video?`<button type="button" class="asset" data-a="clip"><img src="${poster(p.video)}" alt=""><span>gameplay.mp4</span><em>Media</em></button>`:''}${own.map(([a,i])=>`<button type="button" class="asset" data-a="${i}"><img src="${(a.spin?poster(a.spin):a.video?poster(a.video):a.image)}" alt=""><span>${a.title}</span><em>${a.category}</em></button>`).join('')}${!p.video&&!own.length?'<p class="empty">no assets yet</p>':''}</div>`)}
+    show.innerHTML=VAULT.swap(`<div class="cat">Content Browser <small>/Game/${p.tab}/</small></div><div class="assets">${p.video?`<button type="button" class="asset" data-a="clip"><img src="${poster(p.video)}" alt=""><span>clip.mp4</span><em>Media</em></button>`:''}${own.map(([a,i])=>`<button type="button" class="asset" data-a="${i}"><img src="${(a.spin?poster(a.spin):a.video?poster(a.video):a.image)}" alt=""><span>${a.title}</span><em>${a.category}</em></button>`).join('')}${(p.assets||[]).map((a,i)=>`<button type="button" class="asset" data-a="x${i}"><img src="${a.src}" alt=""><span>${a.title}</span><em>${a.kind}</em></button>`).join('')}${!p.video&&!own.length&&!p.assets?'<p class="empty">no assets yet</p>':''}</div>`)}
   hide.hidden=true;show.hidden=false;if(!calm&&show.animate)show.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.16,1,.3,1)'});
 });
 grid.addEventListener('click',e=>{const a=e.target.closest('.asset');if(!a)return;const c=a.closest('.card');
   if(a.dataset.a==='clip')return viewProject(c);
+  // a still picture from the project's own assets list
+  if(a.dataset.a[0]==='x'){const s=projects.find(x=>x.id===c.dataset.k).assets[+a.dataset.a.slice(1)];
+    return openViewer({title:s.title,code:s.kind,wide:true,from:a,kind:'img',html:`<div class="pv"><img src="${s.src}" alt="${s.title}"></div>`})}
   const p=pieces[+a.dataset.a];gallery.querySelector(`.peek[data-i="${a.dataset.a}"]`)?.click();});
 grid.addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();viewProject(c)}});
 
