@@ -10,29 +10,29 @@
 const SITE = {
 
   // ---------- projects ----------
-  // Nothing about the projects is public: no names, details or art.
+  // Nothing about the projects is public: names, details and art are encrypted in vault/ (see README).
   // title: null shows the title as "name = null"
   // Drawn as a stack: the LAST project in this list is the top of the stack.
   projects: [
-    { id: "project-1", tab: "unnamed_1", title: null },
-    { id: "project-2", tab: "unnamed_2", title: null }
+    { id: "project-1", tab: "unnamed", title: null }
   ],
 
   // ---------- 3d ----------
   // Nothing about the pieces is public. title: null shows "unnamed piece".
   threeD: [
     { id: "piece-1", title: null },
-    { id: "piece-2", title: null },
-    { id: "piece-3", title: null }
+    { id: "piece-2", title: null }
   ],
 
   // ---------- diary ----------
   // A linked list: put NEW entries at the TOP. Dates as YYYY-MM-DD.
   // locked: true hides the entry's title and text until the password is typed (its words never go in this file).
   diary: [
+    { id: "entry-4", date: "2026-12-30", locked: true },
+    { id: "entry-3", date: "2026-12-29", locked: true },
+    { id: "entry-2", date: "2026-12-28", locked: true },
     { date: "2026-12-15", title: "Starting this site", text: "Decided to build my own personal page from scratch and host it on GitHub Pages." },
-    { id: "entry-2", date: "2026-12-10", locked: true },
-    { id: "entry-1", date: "2026-12-02", locked: true }
+    { id: "entry-1", date: "2026-12-10", locked: true }
   ],
 
   // ---------- about ----------

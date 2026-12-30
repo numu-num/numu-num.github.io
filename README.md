@@ -12,7 +12,7 @@ https://numnum.dev (custom domain, see the CNAME file) once the repository is pu
 | `css/style.css` | The look. The theme colours are the first lines (`--bg`, `--acc`, `--h2`, `--h3`); every shade is derived from them. |
 | `js/main.js` | Renders `content.js` and runs the interactions (video morph, 3D filters, linked-list diary). |
 | `media/` | Public images (icons). Nothing from the games or 3D work. |
-| `vault/` | Empty for now, see "Hidden content". |
+| `vault/` | The locked content, encrypted. See "Hidden content". |
 | `js/vault.js` | The password box: decrypts `vault/` in the visitor's browser once the right password is typed. |
 | `robots.txt` | Tells AI crawlers to stay away. |
 
@@ -28,12 +28,13 @@ https://numnum.dev (custom domain, see the CNAME file) once the repository is pu
 
 ## Hidden content
 
-Nothing about the projects or 3D pieces is public: no names, details, art or media. The site shows blurred "Hidden" boxes
-instead. `vault/data.js` is an empty stand-in, so there is no password field either.
+The names, details and media of the project and 3D pieces are not readable without the password. The site shows blurred "Hidden" boxes and a password
+field instead, and `vault/` only holds encrypted (scrambled) files with random names.
 
-To show details behind a password again, put them in a private `private/` folder (`private/secret.json` +
-`private/media/`, which `.gitignore` keeps out of git), run `node tools/lock.mjs`, type a password, and commit the
-new `vault/` folder. Each item in `secret.json` adds details to the item with the same `id` in `content.js`.
+To change the locked content, edit the private `private/` folder (`private/secret.json` + `private/media/`, which
+`.gitignore` keeps out of git), run `node tools/lock.mjs`, type the password, and commit the new `vault/` folder.
+Each item in `secret.json` adds details to the item with the same `id` in `content.js`.
+Never write names or details of the project in this repository, commit messages or pull requests.
 
 ## Preview locally
 
